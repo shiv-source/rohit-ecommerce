@@ -24,8 +24,26 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
 
 export const getProducts = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        ResponseBuilder({ res })
+        const query: any = {}
+        const { min, max } = req.query
+
+        if (min || max) {
+            query.price = {}
+
+            if (min) {
+                query['price']['$gte'] = min
+            }
+            if (max) {
+                query['price']['$lte'] = max
+            }
+        }
+        
+        const products = await ProductModel.find(query)
+        const count = await ProductModel.countDocuments(query)
+
+        ResponseBuilder({ res, message: 'product list fetched successfully', data: { count: count, products } })
     } catch (err) {
+        console.log(err)
         next(err)
     }
 }

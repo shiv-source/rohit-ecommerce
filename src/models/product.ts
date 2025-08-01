@@ -32,6 +32,5 @@ const productSchema = new Schema<Product>(
     }
 )
 
-productSchema.index({ title: 1 })
 
 export const ProductModel = model('Product', productSchema)

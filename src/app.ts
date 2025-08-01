@@ -5,6 +5,7 @@ import bodyParser from 'body-parser'
 import { globalErrorHandler } from './middlewares/errorHandler'
 import { ResponseBuilder } from './utils/responseBuilder'
 import appRouter from './routes/app.routes'
+import './config/db'
 
 export const app = express()
 

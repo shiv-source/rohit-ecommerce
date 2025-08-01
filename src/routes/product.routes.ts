@@ -1,8 +1,8 @@
 import { Router } from 'express'
-import { createProduct } from '../controllers/product'
+import { createProduct, getProducts } from '../controllers/product'
 
 const router = Router()
 
-router.use('/', createProduct)
+router.get('/list', getProducts)
 
 export default router
