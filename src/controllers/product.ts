@@ -25,7 +25,7 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
 export const getProducts = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const query: any = {}
-        const { min, max } = req.query
+        const { min, max, search } = req.query
 
         if (min || max) {
             query.price = {}
@@ -37,7 +37,16 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
                 query['price']['$lte'] = max
             }
         }
-        
+
+        if (search) {
+            const options = { $regex: search, $options: 'i' }
+            query.$or = []
+            query.$or.push({ title: options })
+            query.$or.push({ category: options })
+        }
+
+        console.log(query)
+
         const products = await ProductModel.find(query)
         const count = await ProductModel.countDocuments(query)
 
