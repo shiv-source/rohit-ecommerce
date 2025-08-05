@@ -1,39 +1,22 @@
 import { Request, Response, NextFunction } from 'express'
-import { Product, ProductModel } from '../models/product'
+import { ProductModel } from '../models/product.model'
 import { ResponseBuilder } from '../utils/responseBuilder'
 
-export const createProduct = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-        const { title, price, description, category, image, rating } = req.body as Product
-
-        const productExist = await ProductModel.findOne({ title })
-
-        if (productExist) {
-            ResponseBuilder({ res, statusCode: 409, message: 'Product already exists' })
-        }
-
-        const product = new ProductModel({ title, price, description, category, image, rating })
-
-        await product.save()
-
-        ResponseBuilder({ res, statusCode: 201, message: 'Product created successfully', data: product })
-    } catch (err) {
-        next(err)
-    }
-}
-
-export const getProducts = async (req: Request, res: Response, next: NextFunction) => {
+export const getProductsBySearch = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const query: any = {}
         const { min, max, search } = req.query
 
-        if (min || max) {
+        const minPrice = Number(min)
+        const maxPrice = Number(max)
+
+        if (minPrice || maxPrice) {
             query.price = {}
 
-            if (min) {
+            if (minPrice) {
                 query['price']['$gte'] = min
             }
-            if (max) {
+            if (maxPrice) {
                 query['price']['$lte'] = max
             }
         }
@@ -47,7 +30,7 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
 
         console.log(query)
 
-        const products = await ProductModel.find(query)
+        const products = await ProductModel.find(query).select('title category')
         const count = await ProductModel.countDocuments(query)
 
         ResponseBuilder({ res, message: 'product list fetched successfully', data: { count: count, products } })

@@ -6,7 +6,7 @@ export interface Product {
     price: number
     description: string
     category: string
-    image: string
+    imageUrl: string
     rating: {
         rate: number
         count: number
@@ -21,7 +21,7 @@ const productSchema = new Schema<Product>(
         price: { type: Number, required: true },
         description: { type: String, required: true, trim: true },
         category: { type: String, required: true, trim: true },
-        image: { type: String, required: true, trim: true },
+        imageUrl: { type: String, required: true, trim: true },
         rating: {
             rate: { type: Number, required: true },
             count: { type: Number, required: true }
@@ -31,6 +31,5 @@ const productSchema = new Schema<Product>(
         timestamps: true
     }
 )
-
 
 export const ProductModel = model('Product', productSchema)
