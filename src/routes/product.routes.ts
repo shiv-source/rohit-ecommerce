@@ -9,8 +9,8 @@ const router = Router()
 // Non-Protected Route
 router.get('/list', getProductsBySearch)
 
-router.post('/login' ,  Login);
+router.post('/login' , Login);
 // Protected Route
-router.post('/admin/addProduct' , Auth('admin'), addProduct);
+//router.post('/admin/addProduct' , Auth('admin'), addProduct);
 
 export default router

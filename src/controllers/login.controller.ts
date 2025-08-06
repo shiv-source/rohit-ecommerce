@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import User from '../models/user.models'
 import bcrypt from 'bcryptjs'
 import { ResponseBuilder } from '../utils/responseBuilder'
+import { appConfig } from '../config/config'
 
 export const Login = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -22,7 +23,7 @@ export const Login = async (req: Request, res: Response, next: NextFunction) => 
         }
 
         // Compare the password
-        const isMatch = await bcrypt.compare(password, user?.password)
+        const isMatch = await bcrypt.compare(password, user.password)
 
         if (!isMatch) {
             return res.status(401).json({
@@ -39,12 +40,9 @@ export const Login = async (req: Request, res: Response, next: NextFunction) => 
         }
 
         // Generate JWT
-        const token = jwt.sign(payload, 'my_secret', { expiresIn: '2d' })
-
-        ResponseBuilder({ res, message: 'Login Successful', data: { token } })
+        const token = jwt.sign(payload, appConfig.SECRET_KEY, { expiresIn: '2d' })
+        return ResponseBuilder({ res, message: 'Login Successful', data: { token } })
     } catch (error) {
-        // global error handler
-        console.log(error)
         next(error)
     }
 }

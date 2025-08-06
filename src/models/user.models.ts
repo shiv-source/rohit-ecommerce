@@ -1,6 +1,5 @@
 import { Types } from 'mongoose'
 import { Schema, model, Document } from 'mongoose'
-import { Address } from '../interface'
 
 export type RoleType = 'user' | 'admin'
 
@@ -12,7 +11,6 @@ export interface User extends Document {
     email: string
     password: string
     role: RoleType
-    address?: Address
     createdAt: Date
     updatedAt: Date
 }
@@ -38,10 +36,6 @@ const userSchema = new Schema<User>(
         password: {
             type: String,
             required: true,
-            trim: true
-        },
-        address: {
-            type: [String],
             trim: true
         },
         role: {
